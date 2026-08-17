@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "playscope": {
+      "command": "npx",
+      "args": ["-y", "@playscope/mcp"]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "playscope",
+  "description": "Investigate PlayScope sessions, aggregate error reports, and wire the Unity SDK into a game — backed by the read-only @playscope/mcp server.",
+  "version": "0.1.0",
+  "author": {
+    "name": "PlayScope",
+    "email": "ceo@flamehands.com",
+    "url": "https://playscope.dev"
+  },
+  "homepage": "https://playscope.dev",
+  "repository": "https://github.com/FlameHand/playscope-claude-plugin",
+  "license": "MIT",
+  "keywords": [
+    "playscope",
+    "unity",
+    "gamedev",
+    "observability",
+    "session-replay",
+    "crash-analysis",
+    "mcp"
+  ]
+}
