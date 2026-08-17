@@ -7,7 +7,7 @@ description: Use when the user wants to understand why a game session failed —
 
 ## Preconditions
 
-- [ ] Confirm the `playscope` MCP server is connected. If its tools are missing, stop and tell the user to run `/playscope:login`.
+- [ ] Confirm the `playscope` MCP server is connected. If its tools are missing, stop: the server is added separately with `claude mcp add playscope -- npx -y @playscope/mcp`, then authenticated with `/playscope:login`.
 - [ ] Resolve `project_id` before any other tool call — see **Resolving the project** below. Every PlayScope tool requires it.
 - [ ] Keep the whole workflow read-only. These tools only read; do not edit game code inside this skill unless the user explicitly asks for a fix afterwards.
 - [ ] Never paste an SDK key (`ps_live_…`) or an MCP token (`ps_mcp_…`) into the transcript, a file, or a commit.

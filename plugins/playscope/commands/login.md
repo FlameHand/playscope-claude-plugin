@@ -5,6 +5,10 @@ allowed-tools: Bash, Read
 
 Authenticate this machine against PlayScope.
 
+The MCP server is not shipped by this plugin — it is added to the client
+separately (`claude mcp add playscope -- npx -y @playscope/mcp`). This command
+only handles credentials, and works whether or not the server is wired up yet.
+
 1. Check the current state first:
 
    ```bash

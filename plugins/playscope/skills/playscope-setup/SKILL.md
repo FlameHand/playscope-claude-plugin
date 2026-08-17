@@ -51,7 +51,7 @@ An integration is not done because the code compiles. It is done when the data i
 - [ ] Have the user run the game once, then quit it properly so the session finalizes.
 - [ ] If the `playscope` MCP server is connected, call `search_sessions` for the last hour with the project's `project_id` and confirm the session is there. Resolve `project_id` from `.playscope/project.json`, from `CLAUDE.md`, or by asking for the dashboard URL.
 - [ ] Confirm the session carries the expected platform, app version, screens and user id — an arriving session with empty state means `SetInitialState` never ran.
-- [ ] If the MCP server is not connected, point the user at `/playscope:login` and fall back to checking the dashboard by hand.
+- [ ] If the MCP server is not connected, fall back to checking the dashboard by hand — the server is optional for this skill. Mention it can be added with `claude mcp add playscope -- npx -y @playscope/mcp` plus `/playscope:login`.
 
 ## When nothing arrives
 

@@ -7,7 +7,7 @@ description: Use when the user wants aggregated PlayScope numbers rather than on
 
 ## Preconditions
 
-- [ ] Confirm the `playscope` MCP server is connected. If its tools are missing, stop and tell the user to run `/playscope:login`.
+- [ ] Confirm the `playscope` MCP server is connected. If its tools are missing, stop: the server is added separately with `claude mcp add playscope -- npx -y @playscope/mcp`, then authenticated with `/playscope:login`.
 - [ ] Resolve `project_id` first: `.playscope/project.json`, a `project_id` line in `CLAUDE.md`, an id used earlier in the conversation, or ask for the dashboard URL. Offer to persist it, do not write the file unasked.
 - [ ] Fix the reporting window before querying, and state it in the output. Default to the last 7 days when the user gives none.
 - [ ] Fix the comparison baseline. For a release check, the baseline is the previous app version; for a trend, the previous window of equal length.

@@ -5,9 +5,12 @@ Official [Claude Code](https://claude.com/claude-code) plugin for
 Unity games.
 
 This repository is also the plugin marketplace: adding it gives Claude Code the
-`playscope` plugin, which bundles three skills, three commands, and the
-read-only [`@playscope/mcp`](https://www.npmjs.com/package/@playscope/mcp)
-server.
+`playscope` plugin — three skills and three commands that turn the raw
+PlayScope data into an investigation, a report, or a working SDK integration.
+
+The data itself comes from the read-only
+[`@playscope/mcp`](https://www.npmjs.com/package/@playscope/mcp) server, which
+you install separately — see [Connect the MCP server](#connect-the-mcp-server).
 
 ## Install
 
@@ -19,12 +22,27 @@ Then, inside a Claude Code session:
 
 ```
 /plugin install playscope@playscope
+```
+
+## Connect the MCP server
+
+The plugin needs the `playscope` MCP server to be configured in your client.
+Add it once:
+
+```bash
+claude mcp add playscope -- npx -y @playscope/mcp
+```
+
+Then authenticate:
+
+```
 /playscope:login
 ```
 
 `login` runs the RFC 8628 device flow — the browser opens, you approve, and the
 token is stored at `~/.config/playscope/credentials.json` (mode `0600`). No key
-is ever pasted into a config file.
+is ever pasted into a config file. Full setup, including Claude Desktop and
+other MCP clients, is in the [MCP guide](https://playscope.dev/docs/mcp-guide).
 
 ### For a whole team
 
@@ -42,7 +60,8 @@ the team gets the plugin automatically:
 }
 ```
 
-Each developer still runs `/playscope:login` once — credentials are personal.
+Each developer still adds the MCP server and runs `/playscope:login` once —
+credentials are personal.
 
 Optionally add `.playscope/project.json` next to it so the skills stop asking
 which project to query:
@@ -70,6 +89,7 @@ The project UUID is the one in your dashboard URL,
 
 ## Requirements
 
+- The `playscope` MCP server configured in your client (see above)
 - Node 22+ (the MCP server runs via `npx`)
 - A PlayScope account — the free plan is enough for the tools above
 - For `playscope-setup`: a Unity 2021.3+ project
@@ -91,7 +111,6 @@ at `@playscope/mcp` (stdio) or at `mcp.playscope.dev` (SSE); see the
 .claude-plugin/marketplace.json      marketplace listing
 plugins/playscope/
   .claude-plugin/plugin.json         plugin manifest
-  .mcp.json                          MCP server wiring (npx @playscope/mcp)
   commands/                          slash commands
   skills/                            skills
 ```
