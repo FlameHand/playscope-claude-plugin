@@ -9,8 +9,8 @@ This repository is also the plugin marketplace: adding it gives Claude Code the
 PlayScope data into an investigation, a report, or a working SDK integration.
 
 The data itself comes from the read-only
-[`@playscope/mcp`](https://www.npmjs.com/package/@playscope/mcp) server, which
-you install separately — see [Connect the MCP server](#connect-the-mcp-server).
+[`@playscope/mcp`](https://www.npmjs.com/package/@playscope/mcp) server. You
+don't have to wire it by hand — `/playscope:mcp-connect` does it for you.
 
 ## Install
 
@@ -22,27 +22,17 @@ Then, inside a Claude Code session:
 
 ```
 /plugin install playscope@playscope
+/playscope:mcp-connect
 ```
 
-## Connect the MCP server
+`mcp-connect` checks Node, registers the `playscope` MCP server if it isn't
+registered yet, runs the RFC 8628 device flow (it hands you a URL and a code,
+you approve in the browser), verifies the result, and offers to remember your
+project id. No token is ever pasted into a config file — credentials live at
+`~/.config/playscope/credentials.json` (mode `0600`).
 
-The plugin needs the `playscope` MCP server to be configured in your client.
-Add it once:
-
-```bash
-claude mcp add playscope -- npx -y @playscope/mcp
-```
-
-Then authenticate:
-
-```
-/playscope:login
-```
-
-`login` runs the RFC 8628 device flow — the browser opens, you approve, and the
-token is stored at `~/.config/playscope/credentials.json` (mode `0600`). No key
-is ever pasted into a config file. Full setup, including Claude Desktop and
-other MCP clients, is in the [MCP guide](https://playscope.dev/docs/mcp-guide).
+Doing it manually, or setting up a non-Claude client, is documented in the
+[MCP guide](https://playscope.dev/docs/mcp-guide).
 
 ### For a whole team
 
@@ -60,8 +50,8 @@ the team gets the plugin automatically:
 }
 ```
 
-Each developer still adds the MCP server and runs `/playscope:login` once —
-credentials are personal.
+Each developer still runs `/playscope:mcp-connect` once — the server
+registration is per-machine and credentials are personal.
 
 Optionally add `.playscope/project.json` next to it so the skills stop asking
 which project to query:
@@ -83,13 +73,12 @@ The project UUID is the one in your dashboard URL,
 
 | Command | Purpose |
 | --- | --- |
-| `/playscope:login` | Device-flow authentication + credential check |
+| `/playscope:mcp-connect` | Install the MCP server if missing, authenticate, verify |
 | `/playscope:session <id\|url>` | Jump straight into an investigation |
 | `/playscope:report [version] [window]` | Jump straight into an aggregate report |
 
 ## Requirements
 
-- The `playscope` MCP server configured in your client (see above)
 - Node 22+ (the MCP server runs via `npx`)
 - A PlayScope account — the free plan is enough for the tools above
 - For `playscope-setup`: a Unity 2021.3+ project
