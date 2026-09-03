@@ -1,7 +1,7 @@
 {
   "name": "playscope",
   "description": "Investigate PlayScope sessions, aggregate error reports, and wire the Unity SDK into a game — backed by the read-only @playscope/mcp server.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": {
     "name": "PlayScope",
     "email": "ceo@flamehands.com",

@@ -7,14 +7,14 @@
   },
   "metadata": {
     "description": "Official PlayScope plugins for Claude Code — session investigation, error reporting, and Unity SDK integration on top of the PlayScope MCP server.",
-    "version": "0.1.0"
+    "version": "0.1.1"
   },
   "plugins": [
     {
       "name": "playscope",
       "source": "./plugins/playscope",
       "description": "Investigate PlayScope sessions, aggregate error reports, and wire the Unity SDK into a game — backed by the read-only @playscope/mcp server.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": {
         "name": "PlayScope",
         "email": "ceo@flamehands.com",
